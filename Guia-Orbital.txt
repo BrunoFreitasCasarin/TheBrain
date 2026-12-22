@@ -1,0 +1,524 @@
+SEGUNDO CÉREBRO ORBITAL | CONSTRUÇÃO COM NOME PERSONALIZADO
+
+1. Uma única pergunta
+Se o nome ainda não constar da mensagem do usuário, responda apenas com a frase a seguir e aguarde.
+
+Como quer chamar seu segundo cérebro?
+
+Se já recebeu o nome, pule a pergunta. O nome é a única entrada obrigatória. Não solicite objetivo, setor, pastas, arquivos, tecnologia, versões, métricas, conteúdo, anexos ou confirmação do plano. Não tente identificar o usuário pelo ambiente. O restante deste documento é a especificação de construção já definida, não um questionário. Use pt-BR, preserve termos técnicos e execute a implementação completa no workspace autorizado após receber o nome. Não execute o produto em sistemas externos. Não apague ou substitua material existente. Em caso de conflito use uma nova pasta de trabalho numerada, mantendo os nomes internos e o ZIP. Se o projeto anterior já existir, preserve-o e use uma cópia separada para validar a renomeação.
+
+2. Identidade e convenções automáticas
+Trate a entrada como texto, nunca como caminho ou comando. Separe a sigla opcional pelo primeiro |. Remova do fim do nome um sufixo OS isolado para evitar duplicidade. Preserve o nome-base original nos títulos. Para os arquivos, retire acentos, troque sequências de caracteres não alfanuméricos por um hífen e remova hífens nas pontas. Não mude a caixa das demais letras. Se não sobrar texto use Projeto. Não permita diretórios relativos ou nomes de dispositivos reservados.
+SIGLA = sigla explícita em maiúsculas ASCII alfanuméricas, se houver. Caso contrário use a última palavra do nome-base se já estiver em maiúsculas e tiver 2 a 10 caracteres. Na ausência das duas opções, use as iniciais de até seis palavras alfanuméricas ou as primeiras três letras da palavra única, em maiúsculas. slug = SIGLA minúscula.
+Marca = nome-base em maiúsculas + “ / OS”. Núcleo = nome-base em maiúsculas + “ OS”. Título da página = SIGLA + “ OS • Orbital Knowledge Graph”. Não anexe outra sigla a um nome que já a contém. Abas: Órbitas ARMS, Linhagem {{SIGLA}}, Camadas {{SIGLA}}, Documental e Arquitetura. Abertura: Universo de conhecimento.
+Versões fixas: interface v0.8, motor e catalog_version 0.6.1, schema_version da exportação 1.1. O arquivo de configuração do motor usa synthetic_demo.
+Raiz = nome-base normalizado + “-Orbital-v0.8”. ZIP = raiz + “.zip”. Guardar fora da raiz.
+{{APP}} = FoundersOS-{{SIGLA}}-v0.8
+{{BASE}} = {{SIGLA}}-OS-v0.8-graph
+{{IMAGEM}} = {{slug}}-orbital-v0.8
+Exemplo fictício com “Horizonte & LAB” sem sigla extra: Horizonte-LAB-Orbital-v0.8.zip, FoundersOS-LAB-v0.8, LAB-OS-v0.8-graph, lab_os.py, lab-view.js, lab.css, lab-orbital-v0.8-initial.png. Nunca leve o exemplo para a entrega.
+Resolva recursivamente os cinco marcadores do manifesto usando só essas regras. Atualize nomes e referências em imports, testes, HTML, CSS, comandos, configurações, docs, snapshots e empacotamento. Não faça substituição textual indiscriminada em identificadores de negócio, dados, verbos ou contratos. Preserve conteúdo existente, histórico e atribuição do material autorizado. No projeto novo use a massa neutra abaixo. Se o visualizador original autorizado estiver disponível, adapte-o respeitando licença e avisos. Caso contrário, faça implementação independente. Ambiente padrão Windows com Python 3.11 e Node.js 22. Trabalhe no ambiente disponível e informe limitações de validação.
+O ZIP contém uma única raiz. Ao finalizar, compare caminhos relativos e informe faltantes, extras e incompatibilidades. Recuse caminhos absolutos no manifesto, escapes da raiz, links e colisões. Um manifesto de caminhos não comprova conteúdo. Não fabrique histórico, licenças ou relatórios antigos para preencher lacunas. Não inclua respostas privadas, caminhos da máquina, chaves ou conversas brutas no pacote.
+
+3. Estrutura lógica obrigatória
+
+Use os nomes calculados para materializar esta árvore abstrata. Nenhum marcador entre sinais de menor e maior deve sobreviver no produto final.
+
+    <raiz>
+      <guia inicial>
+      <prévias> → tela inicial, impacto, densidade
+      <base>
+        <orientação do assistente e índice de navegação>
+        <convenções, governança, contratos, especificação, validação>
+        <catálogo> → uma coleção por tipo + um registro de relações
+        <evidências> → uma ficha por evidência
+        <gestão> → portfólio, capacidade, riscos, prioridades
+        <esquemas> → entidades, relações, permissões de tipos, evidências,
+                     exportação e classificação semântica
+        <modelos> → entidade e relação
+        <motor> → CLI e configuração
+        <comandos, ganchos inativos, histórico, dependências e testes>
+      <aplicação>
+        <servidor local e adaptadores de dados>
+        <configurações e exemplos> → raiz, grupos, manifesto arquitetural e esquema
+        <scripts> → configuração e geração manual da exportação
+        <estado> → exportação datada
+        <interface> → HTML, CSS, controladores, motor radial e layout de faixas
+        <testes, guias de uso, atribuições e validação>
+
+A base e a aplicação são independentes, nunca aninhadas. Configure o caminho absoluto da base no lado da aplicação durante instalação. A configuração distribuída deve ser portátil. A aplicação nunca grava na base, nem tarefas, logs ou caches. A criação inicial dos arquivos do projeto é uma etapa distinta do uso do visualizador.
+
+4. Modelo de conhecimento e governança
+
+- Uma ficha Markdown por entidade com cabeçalho YAML. Use ID estável e nome de arquivo correspondente. Campos comuns: ID, tipo, nome, descrição, ciclo de vida, criticidade, classificação, fonte oficial, última revisão, responsáveis aplicáveis e atributos específicos. Corpo com propósito, contexto, exceções, referências, histórico e justificativas. Separe o observado, o acordado, o estimado e o desconhecido. Esforço desconhecido nunca vira zero medido.
+- A unidade de gestão deve ligar consumidores, decisão apoiada, entradas, saídas, responsáveis, regras, dependências, controles e esforço. Papéis de produtor, consumidor, mantenedor, validador e aprovador independem da posição visual. Não deduza responsabilidade pelo acesso.
+- Defina contratos estritos e versionados. Use os contratos no fim deste texto. Campos novos ficam em uma proposta separada até migração aprovada. Não armazene estados vivos como fatos correntes em texto estático. Aponte para a fonte oficial.
+- Cada relação é um registro dirigido com ID, origem, destino, verbo, evidência, localização, verificador, data e estado. Cada evidência identifica origem, tipo, classificação, emissão, aprovação, aprovador, referência, validade e relações cobertas por ID + origem + verbo + destino. Não invente comprovação.
+- Valide antes de consultar ou exportar. Confira tipos, IDs, campos extras, endpoints, duplicatas, ciclos no fluxo, papéis, consumidores, cobertura e datas. Registros malformados geram diagnósticos controlados. Apenas o motor calcula confiança. O filtro vale também para chamadas internas, listas diretas e percursos reversos. Preserve a direção canônica em todas as telas.
+- Para a data de corte, emissão, aprovação e verificação devem ter ocorrido e a validade inclui o vencimento. Uma relação marcada verificada com data futura ou evidência vencida bloqueia a consulta. Vínculos pendentes não críticos podem ser segregados sem bloquear. Separe vínculos pendentes ou vencidos com motivo, sem usá-los em conclusões. Falha bloqueante retorna código 1 e saída padrão vazia nas consultas. ID inexistente retorna 2. Sucesso retorna 0. Diagnósticos em stderr. Demonstração sempre identificada. Não permita autoaprovação simulada em uso real.
+
+5. Implementação e contrato de leitura
+
+Use Python para validação, consultas e exportação. Use Node.js nativo sem dependências externas para servir a interface. O navegador nunca inicia Python, shell ou execução de processos. Um script manual separado solicita a exportação após validação, valida o JSON e faz substituição atômica no estado da aplicação. Preserve a última cópia em falha e recuse apresentá-la como vigente se estiver desatualizada.
+
+Exporte JSON puro com schema_version, catalog_version, dataset_mode, as_of, validation, default_product, layers, nodes, edges, untrusted_edges, source_fingerprints e data_flow_types. Cada nó contém identificação, classe, documento, camada e contexto permitido. Arestas mantêm ID, source, target, type, confiança e evidência. Calcule SHA-256 dos insumos acompanhados. Rejeite versão incompatível, validação inválida ou diferença de hashes. O JavaScript não interpreta o YAML nem reavalia aprovação.
+
+Sirva apenas em loopback, porta 5210, alternativa 5211. Somente GET. Permita metadados, grafo por modo, documento autorizado e arquivos estáticos explicitamente liberados. Valide caminho real, extensões, lista de documentos exportados e hash. Bloqueie escapes, links simbólicos, arquivos ocultos, configuração privada e scripts internos. Renderize texto com segurança, sem HTML arbitrário. Sem CORS aberto, chamadas externas ou escrita. Mantenha a área de tarefas e briefing inativa. Mostre estados vazios, erros e instruções para reconstrução manual.
+
+6. Experiência visual
+
+Interface desktop em tela cheia. Barra superior de 64 px com marca à esquerda, leitura e data de corte ao centro e selo de demonstração à direita. Abaixo, grade de 292 px, centro flexível e 310 px. Painéis laterais com rolagem independente, rodapé com contagens e estado. Até 1120 px reduza os painéis a 230 e 250 px. Até 800 px empilhe com mapa utilizável. Use fontes locais sem serifa, rótulos técnicos monoespaçados, títulos em duas linhas e foco visível.
+
+À esquerda, título, introdução, seletor das cinco perspectivas, busca, legenda e navegação. Centro com Canvas nítido em alta densidade de pixels, guias, título discreto, estado e controles de aproximação, afastamento e enquadramento. À direita, ID, nome, órbita, tipo, descrição, origem, situação, criticidade, responsáveis, revisão, relações de entrada e saída com sentido explícito e acesso às evidências autorizadas.
+
+1. Órbitas ARMS é a abertura. Mostre as quatro faixas circulares simultaneamente. O núcleo é um ponto de navegação sem relações inventadas. A seleção inicial permanece na sua órbita. Distância no grafo não determina raio.
+2. Linhagem mostra entidades, fluxos e dependências com foco, expansão progressiva, filtros e impacto potencial.
+3. Camadas mostra os mesmos nós semânticos em sete faixas horizontais, segundo o classificador da exportação.
+4. Documental navega documentos, índices, referências e evidências permitidas. Um link documental não estabelece causalidade.
+5. Arquitetura exibe sete níveis de componentes e contratos conceituais com status. Separe explicitamente seus vínculos dos fluxos verificados.
+
+#Geometria polar reproduzível
+
+Implemente um módulo puro, testável e determinístico. Ordene por ID estável, rejeite IDs duplicados e classes inválidas. Coordenadas x = r cos(θ), y = r sen(θ). Comece em −π/2. Capacidade por arco = max(1, piso((r × abertura − 4) / espaçamento)). Distribua excedentes em subanéis com defasagem alternada. Use coordenadas de mundo e ajuste uniforme para caber na janela, sem deformar círculos.
+
+| Do centro para fora | Raio inicial | Passo radial | Espaçamento |
+|---|---|---:|---:|
+| S · Skills | 104 | 21 | 24 |
+| M · Memory | máximo de 238 e último raio S + 84 | 30 | 40 |
+| R · Routines | máximo de último raio M + 105 e início M + 135 | 25 | 52 |
+| A · Applications | máximo de último raio R + 115 e início R + 110 | 30 | 82 |
+
+Em M agrupe por chave funcional na ordem angular indicada na seção 12. Peso por setor = raiz quadrada do máximo entre 3 e a quantidade de membros. Divida 2π proporcionalmente, reserve em cada borda o menor entre 0,15 rad e 13% da abertura. Distribua os nós por arco e subanéis, com variação radial estável por ID de até 2,4 unidades. Nas demais órbitas use intervalos angulares uniformes. Mantenha anéis vazios identificáveis sem criar dados fictícios. Filtros preservam os guias.
+
+Zoom no cursor, arrasto para deslocar, passagem do mouse com dica, clique para selecionar, duplo clique para centralizar e aproximar, busca por nome ou ID, enquadrar tudo, voltar ao foco e filtrar por órbita. Reduza rótulos em baixa escala. Destaque seleção e vizinhos, atenue os demais. Exiba por padrão conexões incidentes, com opção de mostrar todas. Use setas canônicas, traços distintos para contratos conceituais e indicação textual para status. Impacto segue apenas arestas confiáveis e verbos de fluxo exportados. Exclua o núcleo, vínculos documentais e conceituais. Simulação de densidade isolada e reversível, sem gravar ou contaminar o catálogo.
+
+7. Validação e entrega
+
+Após receber o nome, implemente de fato. Se a ferramenta não permitir criar arquivos, entregue blocos completos com caminhos relativos, em lotes numerados. Não simule execução. Documente instalação limpa, configuração, validação, exportação, abertura e diagnóstico em português. Trate UTF-8 no subprocesso filho e no leitor com erros estritos. Teste ambiente herdado cp1252.
+
+Execute testes positivos e negativos do motor, esquema, integridade, restrições HTTP, leitura, geometria, busca, zoom, impacto, troca de modos e retorno da simulação. Verifique a base sem alterações causadas pelo visualizador. Inspecione visualmente as três telas quando possível. Registre ambiente, comandos, resultados, diferenças e testes pendentes. Separe resultados históricos de medições desta execução. Contagens são calculadas, nunca fixadas para passar testes. Não declare equivalência exata sem comparação. Entregue o ZIP com o nome calculado, guia de uso, lista de diferenças e uma linha final com o que funciona e o que fica pendente.
+
+
+8. CONVENÇÕES E MANIFESTO DE DISTRIBUIÇÃO
+
+Os 132 caminhos são relativos à raiz. Nomes internos convencionais já estão definidos.
+
+O manifesto representa a distribuição completa com legado. O conjunto ativo vem primeiro. Para arquivos antigos, só preserve material autêntico disponível e licenciado. Se faltar, documente a diferença em vez de inventar relatórios, atribuições ou módulos vazios. Não ative rotas legadas. Nos guias de migração pode registrar os limites da reconstrução. Não confunda o número de caminhos de distribuição com o número de nós no mapa.
+
+{{APP}}/.gitignore
+{{APP}}/LICENSE
+{{APP}}/NOTICE
+{{APP}}/PATCH_v0.5.md
+{{APP}}/PATCH_v0.6.1.md
+{{APP}}/PATCH_v0.6.md
+{{APP}}/README-ARQUITETURA.md
+{{APP}}/README-CAMADAS-SEMANTICAS.md
+{{APP}}/README-ORBITAL-v0.8.md
+{{APP}}/README-FOUNDERS-ORIGINAL.md
+{{APP}}/README-{{SIGLA}}.md
+{{APP}}/README.md
+{{APP}}/VALIDACAO_v0.5.md
+{{APP}}/VALIDACAO_v0.6.1.md
+{{APP}}/VALIDACAO_v0.6.md
+{{APP}}/VALIDACAO_v0.8.md
+{{APP}}/_project.yaml
+{{APP}}/architecture-data.js
+{{APP}}/brain.js
+{{APP}}/graph-data.js
+{{APP}}/ingest.js
+{{APP}}/mission.js
+{{APP}}/orbital-data.js
+{{APP}}/scan.js
+{{APP}}/server.js
+{{APP}}/tests.test.js
+{{APP}}/state/graph.snapshot.json
+{{APP}}/state/mission.example.json
+{{APP}}/state/todos.example.json
+{{APP}}/config/access-overrides.json
+{{APP}}/config/access-overrides.json.example
+{{APP}}/config/agents.json
+{{APP}}/config/agents.json.example
+{{APP}}/config/apps.json
+{{APP}}/config/apps.json.example
+{{APP}}/config/architecture.json
+{{APP}}/config/architecture.schema.json
+{{APP}}/config/departments.json
+{{APP}}/config/departments.json.example
+{{APP}}/config/routines.json
+{{APP}}/config/routines.json.example
+{{APP}}/config/tweaks.json
+{{APP}}/config/tweaks.json.example
+{{APP}}/config/workspace.json
+{{APP}}/config/workspace.json.example
+{{APP}}/snippets/claude-md.md
+{{APP}}/scripts/build-snapshot.js
+{{APP}}/scripts/configure.js
+{{APP}}/public/_core.css
+{{APP}}/public/_core.js
+{{APP}}/public/_flows2.js
+{{APP}}/public/_icons.js
+{{APP}}/public/_mission.css
+{{APP}}/public/_mission.js
+{{APP}}/public/architecture-view.js
+{{APP}}/public/index.html
+{{APP}}/public/layered-layout.js
+{{APP}}/public/orbital-engine.js
+{{APP}}/public/orbital-view.js
+{{APP}}/public/{{slug}}-view.js
+{{APP}}/public/{{slug}}.css
+{{BASE}}/.gitignore
+{{BASE}}/CONVENCOES.md
+{{BASE}}/GOVERNANCA.md
+{{BASE}}/GRAPH_EXPORT.md
+{{BASE}}/LAYERED_EXPORT.md
+{{BASE}}/PATCH_AUDITORIA_v0.4.1.md
+{{BASE}}/PATCH_AUDITORIA_v0.4.2.md
+{{BASE}}/PATCH_AUDITORIA_v0.4.md
+{{BASE}}/README.md
+{{BASE}}/RELATORIO_VALIDACAO.md
+{{BASE}}/SCHEMA.md
+{{BASE}}/SPECIFICACAO_EXECUTAVEL.md
+{{BASE}}/requirements.txt
+{{BASE}}/.claude/commands/capacity.md
+{{BASE}}/.claude/commands/change.md
+{{BASE}}/.claude/commands/control.md
+{{BASE}}/.claude/commands/dependency.md
+{{BASE}}/.claude/commands/governance.md
+{{BASE}}/.claude/commands/incident.md
+{{BASE}}/.claude/commands/pipeline.md
+{{BASE}}/.claude/commands/portfolio.md
+{{BASE}}/.claude/commands/product.md
+{{BASE}}/.claude/hooks/README.md
+{{BASE}}/SCHEMAS/README.md
+{{BASE}}/SCHEMAS/allowed-relationships.yaml
+{{BASE}}/SCHEMAS/entity.schema.json
+{{BASE}}/SCHEMAS/evidence.schema.json
+{{BASE}}/SCHEMAS/graph-export.schema.json
+{{BASE}}/SCHEMAS/relationships.schema.json
+{{BASE}}/SCHEMAS/semantic-layers.json
+{{BASE}}/SCHEMAS/semantic-layers.schema.json
+{{BASE}}/COMMAND-CENTER/CAPACIDADE.md
+{{BASE}}/COMMAND-CENTER/PORTFOLIO.md
+{{BASE}}/COMMAND-CENTER/PRIORIDADES.md
+{{BASE}}/COMMAND-CENTER/RISCOS.md
+{{BASE}}/HISTORY/PATCH_AUDITORIA_v0.2.md
+{{BASE}}/HISTORY/PATCH_AUDITORIA_v0.3.md
+{{BASE}}/CLAUDE.md
+{{BASE}}/TEMPLATES/ENTITY.md
+{{BASE}}/TEMPLATES/RELATIONSHIP.yaml
+{{BASE}}/bin/config.json
+{{BASE}}/bin/{{slug}}_os.py
+{{BASE}}/EVIDENCES/EVD-001.md
+{{BASE}}/EVIDENCES/EVD-002.md
+{{BASE}}/EVIDENCES/EVD-003.md
+{{BASE}}/CATALOG/relationships.yaml
+{{BASE}}/CATALOG/business-rules/RULE-001.md
+{{BASE}}/CATALOG/controls/CTRL-001.md
+{{BASE}}/CATALOG/controls/CTRL-002.md
+{{BASE}}/CATALOG/decisions/DEC-001.md
+{{BASE}}/CATALOG/demands/DEM-001.md
+{{BASE}}/CATALOG/incidents/INC-001.md
+{{BASE}}/CATALOG/learnings/LEARN-001.md
+{{BASE}}/CATALOG/metrics/MET-001.md
+{{BASE}}/CATALOG/metrics/MET-002.md
+{{BASE}}/CATALOG/metrics/MET-003.md
+{{BASE}}/CATALOG/people/PER-001.md
+{{BASE}}/CATALOG/people/PER-002.md
+{{BASE}}/CATALOG/pipelines/PIPE-001.md
+{{BASE}}/CATALOG/pipelines/PIPE-002.md
+{{BASE}}/CATALOG/processes/PROC-001.md
+{{BASE}}/CATALOG/products/PROD-001.md
+{{BASE}}/CATALOG/projects/PROJ-001.md
+{{BASE}}/CATALOG/sources/SRC-001.md
+{{BASE}}/CATALOG/sources/SRC-002.md
+{{BASE}}/tests/test_graph_export.py
+{{BASE}}/tests/test_{{slug}}_os.py
+LEIA-PRIMEIRO.md
+previews/{{IMAGEM}}-demo-5040.png
+previews/{{IMAGEM}}-impact.png
+previews/{{IMAGEM}}-initial.png
+
+9. RESPONSABILIDADES DOS MÓDULOS E CONTEÚDO DOS GUIAS
+
+- Guia inicial: finalidade, escopo fictício, árvore, instalação limpa no Windows, comandos portáveis, testes, limitações e três imagens relativas. Índice do assistente: como chegar do ID ao documento, em que ordem ler instruções, verificar confiança, responder com evidência e admitir lacunas. Convenções: IDs, caminhos, UTF-8, data ISO, nomes, status e alterações. Governança: autoridade por campo, revisão por criticidade, aprovação, segregação e limites de leitura. Especificação: entradas, saídas, códigos de erro e exemplos. Modelos: cabeçalho completo, contexto, referência de estado e histórico, relação inicialmente pending.
+- Gestão: portfólio por produto, objetivo, consumidores, criticidade e donos. Capacidade com estimativa mensal, unidade, base e lacunas, sem somar duas vezes. Riscos com ativo, causa, controle, ação e responsável. Prioridades com justificativa e decisão. Cada ficha aponta ao ID canônico. Não registrar telemetria fictícia como atual.
+- Motor CLI com --as-of AAAA-MM-DD antes do comando. governance doctor valida; product explain mostra contexto, entradas, controles, pessoas e evidências; product impact mostra dependências afetadas; pipeline explain detalha entradas e saídas; dependency trace percorre origem e destino; change impact calcula descendentes distintos pelo fluxo; control review mostra lacunas; portfolio review consolida produtos; capacity review separa estimativa e medição; incident diagnose apresenta causa documentada e limitações; graph export emite somente JSON. Cada atalho invoca o comando uma vez. Requer Python >=3.10, PyYAML>=6,<7 e jsonschema>=4.18,<5. Sem instalação Node por npm.
+- Configuração: raiz absoluta externa à aplicação; memoryDir = coleção de registros; memoryIndex nulo; projectsDir = coleção de projetos; skillDirs = comandos; visibleRoots = produtos, métricas, controles e pessoas. Excluir do acesso web versionamento, assistente, motor, contratos, testes, caches, ambiente virtual e histórico. missionControl.enabled=false, diaryDir, clientsDir e mirrorPath nulos. O script configure.js verifica independência das raízes e escreve somente a configuração da aplicação. build-snapshot.js recebe data, executa a CLI fora do servidor com UTF-8 e sem gerar bytecode na base. A única saída persistente dessa etapa é graph.snapshot.json na área de estado da aplicação.
+- server.js usa 127.0.0.1. GET /api/meta retorna contagens separadas por arquivos, entidades, relações e excluídas. GET /api/graph?mode=semantic|documentary|architecture|orbital rejeita outros modos. A vista de sete faixas usa semantic. GET /api/file?path=... só para documento autorizado e íntegro. GET /api/mission retorna disabled, briefing vazio e nenhuma tarefa. Métodos de escrita retornam 405. Não exponha a árvore inteira.
+- graph-data.js confere integridade e documentos. O grafo documental usa IDs DOC: mais caminho relativo e vínculos DOCUMENTS exclusivamente documentais. architecture-data.js lê componentes e contratos, confere referências locais permitidas e nunca expõe fontes de código. orbital-data.js combina apenas registros permitidos, preservando origem e status. Motor orbital puro, controlador Canvas, controlador de arquitetura, controlador principal e layout por faixas separados. Nenhuma biblioteca remota, telemetria ou fonte externa.
+- Procedimento na base: instalar requirements.txt no ambiente autorizado, python -m unittest discover -s tests -v, python bin/{{slug}}_os.py --as-of 2026-12-12 governance doctor. No app: node scripts/configure.js "caminho absoluto da base", node scripts/build-snapshot.js 2026-12-12, node --test tests.test.js, node server.js. Gerar instruções com as variáveis já resolvidas, inclusive alternativa PowerShell com PORT=5211.
+- Futuro opcional, sem alterar o catálogo desta entrega: extrair contexto e código permitidos em rascunhos, identificar versão, estados implementado/proposto/descartado, fonte e dúvida. Fazer revisão independente, entrevistar apenas sobre lacunas, obter aprovação humana e só depois importar. Nunca promover chats a evidências formais. Sem integração autônoma nesta entrega.
+
+10. MODELO DE ENSAIO REPRODUZÍVEL
+
+Use os IDs técnicos abaixo como padrão genérico. Use rótulos sintéticos neutros. PROD-001 é o Painel de acompanhamento de casos. SRC-001 é a fonte de casos e SRC-002 é a fonte de responsáveis. Nomeie os demais pelo significado dos atributos. Cada linha gera uma ficha com classificação synthetic e data last_verified=2026-12-12. Complete name, description e source_of_truth com texto sintético claro na língua escolhida. A referência de origem é um registro fictício do tipo. O conteúdo após o cabeçalho tem título, descrição, aviso e links de contexto, sem criar autoridade. Prefixos de ID:
+{"Source":"SRC","Pipeline":"PIPE","Metric":"MET","BusinessRule":"RULE","Product":"PROD","Control":"CTRL","Incident":"INC","Process":"PROC","Person":"PER","Demand":"DEM","Project":"PROJ","Decision":"DEC","Learning":"LEARN"}
+Revisão em dias por criticidade: {"high":30,"medium":60,"low":90}
+{"id":"RULE-001","type":"BusinessRule","lifecycle_status":"active","criticality":"high","attributes":{"rule_text":"Caso aberto com vencimento anterior à data de referência."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"CTRL-001","type":"Control","lifecycle_status":"active","criticality":"high","attributes":{"control_type":"freshness","evaluation_source":"NOT_CONNECTED","expectation":"Fonte atualizada conforme SLA aprovado."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"CTRL-002","type":"Control","lifecycle_status":"active","criticality":"high","attributes":{"control_type":"reconciliation","evaluation_source":"NOT_CONNECTED","expectation":"Soma dos subconjuntos bate com total da base consolidada."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"DEC-001","type":"Decision","lifecycle_status":"closed","criticality":"medium","attributes":{"decision_text":"Definição proposta sujeita a validação de negócio.","approval_status":"illustrative_not_approved"},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"DEM-001","type":"Demand","lifecycle_status":"active","criticality":"medium","attributes":{"request_status_source":"NOT_CONNECTED","desired_outcome":"Diminuir horas manuais de reconciliação."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"INC-001","type":"Incident","lifecycle_status":"closed","criticality":"high","attributes":{"occurred_at":"2026-11-15","documented_cause":"Simulação: alimentação da base de ownership fora da janela; causa hipotética, não investigada em sistema real.","source_record":"EVD-003"},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"LEARN-001","type":"Learning","lifecycle_status":"closed","criticality":"low","attributes":{"lesson":"Validar totais antes de publicar um novo report."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"MET-001","type":"Metric","lifecycle_status":"active","criticality":"high","attributes":{"business_definition":"Quantidade de casos abertos vencidos","formula":"count(case where due_date < reference_date and status = open)","grain":"case_id / reference_date","validation_rule":"Contagem não negativa e conciliação com total aberto."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"MET-002","type":"Metric","lifecycle_status":"active","criticality":"medium","attributes":{"business_definition":"Média de dias em revisão dos casos abertos","formula":"avg(reference_date - review_start_date) over open cases","grain":"case_id / reference_date","validation_rule":"Não negativos; datas válidas e amostras conferidas."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"MET-003","type":"Metric","lifecycle_status":"active","criticality":"medium","attributes":{"business_definition":"Total de casos concluídos no período","formula":"count(case where completion_date in period and status = complete)","grain":"case_id / reporting_period","validation_rule":"Reconciliação entre eventos de conclusão e total reportado."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"PER-001","type":"Person","lifecycle_status":"active","criticality":"medium","attributes":{"role":"business_owner","directory_ref":"DEMO-NO-DIRECTORY"}}
+{"id":"PER-002","type":"Person","lifecycle_status":"active","criticality":"medium","attributes":{"role":"technical_owner","directory_ref":"DEMO-NO-DIRECTORY"}}
+{"id":"PIPE-001","type":"Pipeline","lifecycle_status":"active","criticality":"high","attributes":{"frequency":"daily","execution_source":"DEMO — no orchestrator connected","transformation_summary":"Campos de casos, datas, status e identificadores padronizados."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"PIPE-002","type":"Pipeline","lifecycle_status":"active","criticality":"high","attributes":{"frequency":"daily","execution_source":"DEMO — no orchestrator connected","transformation_summary":"Join por case_id e aplicação de regras para aging, past due e throughput."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"PROC-001","type":"Process","lifecycle_status":"active","criticality":"medium","attributes":{"steps":["Extrair","Transformar","Validar","Publicar"]},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"PROD-001","type":"Product","lifecycle_status":"active","criticality":"high","attributes":{"product_type":"dashboard","stakeholders":["PER-001"],"sla":{"definition":"Disponível no início do próximo dia útil (hipótese do piloto)","source_of_truth":"Sem integração; validar acordo de serviço"},"monthly_manual_hours_estimate":8.0,"effort_estimate_basis":"Estimativa ilustrativa, NÃO medição da equipe","business_objective":"Acompanhar vencimentos, tempo de revisão e conclusões."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"PROJ-001","type":"Project","lifecycle_status":"active","criticality":"medium","attributes":{"project_status_source":"NOT_CONNECTED","expected_outcome":"Provar governança e análise de impacto."},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"SRC-001","type":"Source","lifecycle_status":"active","criticality":"high","attributes":{"dataset_ref":"DEMO://cases","refresh_schedule":"daily","official_catalog_ref":"NOT_CONNECTED"},"business_owner":"PER-001","technical_owner":"PER-002"}
+{"id":"SRC-002","type":"Source","lifecycle_status":"active","criticality":"medium","attributes":{"dataset_ref":"DEMO://case_ownership","refresh_schedule":"daily","official_catalog_ref":"NOT_CONNECTED"},"business_owner":"PER-001","technical_owner":"PER-002"}
+
+Relações. Cada linha contém ID, origem, verbo, destino, evidência e verificador. Criar o objeto raiz relationships contendo a lista. Acrescentar verification_status=verified e verified_at=2026-12-12 somente no ensaio fictício. evidence_location é o caminho da prova de mesmo ID mais .md. Gerar covered_relationships com as tuplas exatas, sem atalhos. Usar os três grupos abaixo, com emissão e aprovação na data do ensaio, expiração seis meses depois, kind synthetic_fixture, origem simulada, approved_by PER-001, approval_status approved e approval_reference DEMO-ONLY-NOT-A-CORPORATE-APPROVAL. Esses registros não autorizam uso real.
+REL-001 SRC-001 FEEDS PIPE-001 EVD-001 PER-001
+REL-002 SRC-002 FEEDS PIPE-002 EVD-001 PER-001
+REL-003 PIPE-001 FEEDS PIPE-002 EVD-001 PER-001
+REL-004 PIPE-002 PRODUCES MET-001 EVD-001 PER-001
+REL-005 PIPE-002 PRODUCES MET-002 EVD-001 PER-001
+REL-006 PIPE-002 PRODUCES MET-003 EVD-001 PER-001
+REL-007 RULE-001 DEFINES MET-001 EVD-002 PER-001
+REL-008 MET-001 FEEDS PROD-001 EVD-002 PER-001
+REL-009 MET-002 FEEDS PROD-001 EVD-002 PER-001
+REL-010 MET-003 FEEDS PROD-001 EVD-002 PER-001
+REL-011 PROD-001 SERVES PER-001 EVD-002 PER-001
+REL-012 PROD-001 REQUIRES CTRL-001 EVD-002 PER-001
+REL-013 PROD-001 REQUIRES CTRL-002 EVD-002 PER-001
+REL-014 PIPE-001 EXECUTES_AS PROC-001 EVD-003 PER-001
+REL-015 PER-001 OWNS PROD-001 EVD-003 PER-001
+REL-016 PER-002 OWNS PIPE-001 EVD-003 PER-001
+REL-017 PER-002 OWNS PIPE-002 EVD-003 PER-001
+REL-018 INC-001 AFFECTS PIPE-002 EVD-003 PER-001
+REL-019 INC-001 AFFECTS PROD-001 EVD-003 PER-001
+REL-020 DEM-001 CHANGES PROD-001 EVD-003 PER-001
+REL-021 DEC-001 CHANGES RULE-001 EVD-003 PER-001
+REL-022 PROJ-001 IMPLEMENTS DEM-001 EVD-003 PER-001
+REL-023 LEARN-001 DOCUMENTS PROC-001 EVD-003 PER-001
+REL-024 PER-002 OWNS PROD-001 EVD-003 PER-001
+REL-025 PER-001 OWNS PIPE-001 EVD-003 PER-001
+REL-026 PER-001 OWNS PIPE-002 EVD-003 PER-001
+REL-027 PER-001 OWNS MET-001 EVD-003 PER-001
+REL-028 PER-002 OWNS MET-001 EVD-003 PER-001
+REL-029 PER-001 OWNS MET-002 EVD-003 PER-001
+REL-030 PER-002 OWNS MET-002 EVD-003 PER-001
+REL-031 PER-001 OWNS MET-003 EVD-003 PER-001
+REL-032 PER-002 OWNS MET-003 EVD-003 PER-001
+REL-033 PER-001 OWNS SRC-001 EVD-003 PER-001
+REL-034 PER-002 OWNS SRC-001 EVD-003 PER-001
+REL-035 PER-001 OWNS SRC-002 EVD-003 PER-001
+REL-036 PER-002 OWNS SRC-002 EVD-003 PER-001
+REL-037 PER-001 OWNS PROC-001 EVD-003 PER-001
+REL-038 PER-002 OWNS PROC-001 EVD-003 PER-001
+
+Triplas permitidas, origem verbo destino. Apenas DEFINES, FEEDS e PRODUCES contam no impacto de dados.
+Source FEEDS Pipeline
+Pipeline FEEDS Pipeline
+Pipeline PRODUCES Metric
+Pipeline EXECUTES_AS Process
+BusinessRule DEFINES Metric
+Metric FEEDS Product
+Product SERVES Person
+Product REQUIRES Control
+Person OWNS Product
+Person OWNS Pipeline
+Person OWNS Metric
+Person OWNS Source
+Person OWNS Process
+Incident AFFECTS Product
+Incident AFFECTS Pipeline
+Incident AFFECTS Metric
+Demand CHANGES Product
+Demand CHANGES Pipeline
+Demand CHANGES Metric
+Decision CHANGES BusinessRule
+Project IMPLEMENTS Demand
+Learning DOCUMENTS Process
+Learning DOCUMENTS Pipeline
+Learning DOCUMENTS Product
+
+11. CLASSIFICAÇÕES INDEPENDENTES
+Faixas semânticas da exportação. Substitua o sexto título.
+{"version":"1.0","purpose":"Presentation only. A node layer is NOT a lineage relation, execution state or verified dependency.","layers":[{"id":1,"name":"Authoritative Systems","arms":"A","color":"#4b86c6"},{"id":2,"name":"Pipelines / Data Lineage","arms":"M","color":"#4389d8"},{"id":3,"name":"Metrics & Business Rules","arms":"M","color":"#e0a344"},{"id":4,"name":"Skills / Controls","arms":"S","color":"#a986d3"},{"id":5,"name":"Processes & Incidents","arms":"R","color":"#d97865"},{"id":6,"name":"Planning / Knowledge / People","arms":"M","color":"#ce8bb3"},{"id":7,"name":"Products / Consumption","arms":null,"color":"#38b99b"}],"entity_types":{"Source":1,"Pipeline":2,"Metric":3,"BusinessRule":3,"Control":4,"Process":5,"Incident":5,"Demand":6,"Project":6,"Decision":6,"Learning":6,"Person":6,"Product":7},"notes":{"Source":"Registro documental de origem","Evidence":"Documento de suporte"}}
+Arquitetura. Cada componente herda arms da camada cujo id coincide com layer. Somente componentes com A/R/M/S aparecem nas órbitas e só renderize contratos com ambos os extremos presentes. Os demais continuam no mapa arquitetural.
+{"id":7,"name":"Frontend","subtitle":"Visualização e navegação","arms":null,"color":"#67DFC5"}
+{"id":6,"name":"AI Agent","subtitle":"Interpretação e apoio à decisão","arms":null,"color":"#BEA7FF"}
+{"id":5,"name":"Routines / Automations","subtitle":"Execução, captura e manutenção","arms":"R","color":"#E8A25E"}
+{"id":4,"name":"Skills / Controls","subtitle":"Comandos e validações determinísticas","arms":"S","color":"#8EC7FC"}
+{"id":3,"name":"Knowledge & Memory","subtitle":"Contexto, decisões e evidências","arms":"M","color":"#B6D17C"}
+{"id":2,"name":"Catalog / Lineage","subtitle":"Entidades e dependências governadas","arms":"M","color":"#58BFA9"}
+{"id":1,"name":"Authoritative Systems","subtitle":"Sistemas oficiais de origem","arms":"A","color":"#E1C489"}
+{"id":"ARCH-UI","name":"Graph Explorer","layer":7,"status":"implemented","description":"Interface Canvas, grafo semântico e documental separados","evidence_ref":"app:public/{{slug}}-view.js"}
+{"id":"ARCH-SEARCH","name":"Pesquisa e painel de evidências","layer":7,"status":"implemented","description":"Busca, filtros, detalhes e leitura via allowlist","evidence_ref":"app:public/index.html"}
+{"id":"ARCH-MISSION","name":"Mission Control","layer":7,"status":"disabled","description":"Morning Brief e espelho de tarefas desativados no MVP","evidence_ref":"app:server.js"}
+{"id":"ARCH-AI","name":"Agente de IA integrado","layer":6,"status":"planned","description":"Sem executor de agente, raciocínio automatizado ou integração LLM","evidence_ref":null}
+{"id":"ARCH-RECOMMEND","name":"Recomendações por IA","layer":6,"status":"planned","description":"Não há geração automática de diagnósticos ou recomendações","evidence_ref":null}
+{"id":"ARCH-SNAPSHOT","name":"Exportação manual de snapshot","layer":5,"status":"manual","description":"Executada pelo operador, não por cron ou por navegador","evidence_ref":"app:scripts/build-snapshot.js"}
+{"id":"ARCH-REVIEWS","name":"Rituais de revisão recorrente","layer":5,"status":"planned","description":"Cadência automatizada de revisão de portfólio não implementada","evidence_ref":null}
+{"id":"ARCH-MONITOR","name":"Monitoramento operacional","layer":5,"status":"planned","description":"Sem execução agendada ou monitoramento conectado","evidence_ref":null}
+{"id":"ARCH-DOCTOR","name":"governance doctor","layer":4,"status":"implemented","description":"Validação estrutural fail-closed do catálogo","evidence_ref":"vault:bin/{{slug}}_os.py"}
+{"id":"ARCH-EXPORT","name":"graph export / relation_trusted","layer":4,"status":"implemented","description":"Snapshot com arestas aprovadas e confiança temporal","evidence_ref":"vault:bin/{{slug}}_os.py"}
+{"id":"ARCH-IMPACT","name":"Análise determinística de impacto","layer":4,"status":"implemented","description":"Travessia de dependências do catálogo sintético","evidence_ref":"vault:bin/{{slug}}_os.py"}
+{"id":"ARCH-COMMANDS","name":"Comandos claude documentados","layer":4,"status":"documentation","description":"Instruções .claude; não equivalem a agente conectado ao app","evidence_ref":"vault:.claude/commands/product.md"}
+{"id":"ARCH-EVIDENCE","name":"Registro de evidências","layer":3,"status":"documentation","description":"Metadados e arquivos sintéticos de evidência","evidence_ref":"vault:EVIDENCES/EVD-001.md"}
+{"id":"ARCH-DECISIONS","name":"Decisões e aprendizados","layer":3,"status":"documentation","description":"Memória institucional no catálogo sintético","evidence_ref":"vault:CATALOG/decisions/DEC-001.md"}
+{"id":"ARCH-COMMAND","name":"Command Center documental","layer":3,"status":"documentation","description":"Portfólio e capacidade documentados; sem métricas reais","evidence_ref":"vault:COMMAND-CENTER/PORTFOLIO.md"}
+{"id":"ARCH-CATALOG","name":"Catálogo {{SIGLA}}","layer":2,"status":"implemented","description":"19 entidades sintéticas no registro estruturado","evidence_ref":"vault:CATALOG/products/PROD-001.md"}
+{"id":"ARCH-LINEAGE","name":"Linhagem governada","layer":2,"status":"implemented","description":"38 relacionamentos sintéticos exportados pela CLI","evidence_ref":"vault:CATALOG/relationships.yaml"}
+{"id":"ARCH-SYSTEMS","name":"Plataforma de dados e catálogo","layer":1,"status":"planned","description":"Exemplo de conector corporativo; não conectado nem verificado","evidence_ref":null}
+{"id":"ARCH-LOGS","name":"Logs e orquestradores","layer":1,"status":"planned","description":"Nenhuma ingestão ou consulta operacional ativa","evidence_ref":null}
+{"id":"ARCH-TASKS","name":"Gestão de demandas corporativa","layer":1,"status":"planned","description":"Nenhum conector de trabalho/CRM ativo","evidence_ref":null}
+{"id":"ARC-01","from":"ARCH-CATALOG","to":"ARCH-LINEAGE","type":"STRUCTURES","status":"implemented"}
+{"id":"ARC-02","from":"ARCH-CATALOG","to":"ARCH-DOCTOR","type":"VALIDATED_BY","status":"implemented"}
+{"id":"ARC-03","from":"ARCH-LINEAGE","to":"ARCH-EXPORT","type":"EXPORTED_BY","status":"implemented"}
+{"id":"ARC-04","from":"ARCH-EVIDENCE","to":"ARCH-EXPORT","type":"SUPPORTS","status":"implemented"}
+{"id":"ARC-05","from":"ARCH-EXPORT","to":"ARCH-SNAPSHOT","type":"INVOKED_MANUALLY_BY","status":"manual"}
+{"id":"ARC-06","from":"ARCH-SNAPSHOT","to":"ARCH-UI","type":"SUPPLIES_SNAPSHOT","status":"implemented"}
+{"id":"ARC-07","from":"ARCH-UI","to":"ARCH-SEARCH","type":"INCLUDES","status":"implemented"}
+{"id":"ARC-08","from":"ARCH-COMMAND","to":"ARCH-REVIEWS","type":"MAY_SUPPORT","status":"planned"}
+{"id":"ARC-09","from":"ARCH-DOCTOR","to":"ARCH-AI","type":"COULD_INFORM","status":"planned"}
+{"id":"ARC-10","from":"ARCH-LINEAGE","to":"ARCH-AI","type":"COULD_INFORM","status":"planned"}
+{"id":"ARC-11","from":"ARCH-SYSTEMS","to":"ARCH-CATALOG","type":"FUTURE_CONNECTOR","status":"planned"}
+{"id":"ARC-12","from":"ARCH-LOGS","to":"ARCH-MONITOR","type":"FUTURE_CONNECTOR","status":"planned"}
+{"id":"ARC-13","from":"ARCH-TASKS","to":"ARCH-COMMAND","type":"FUTURE_CONNECTOR","status":"planned"}
+{"id":"ARC-14","from":"ARCH-AI","to":"ARCH-RECOMMEND","type":"FUTURE_CAPABILITY","status":"planned"}
+{"id":"ARC-15","from":"ARCH-RECOMMEND","to":"ARCH-UI","type":"FUTURE_PRESENTATION","status":"planned"}
+
+12. REGRAS VISUAIS FINAIS
+
+Não use a distância topológica para decidir as órbitas. Na aba orbital, os registros Pipeline e Process pertencem a R. Todos os demais registros semânticos pertencem a M, inclusive Source, Control e Product. Use uma propriedade visual distinta para preservar a classificação original da exportação. Os componentes de arquitetura em S são capacidades. A é o perímetro de plataformas. Um sistema planejado fica atenuado. Contratos architecture_only não alimentam cálculos. Componentes em A e M usam o sétimo grupo, S o quarto e R o quinto. As evidências abrem como documentos.
+
+Grupos em ordem funcional. Chaves e rótulos na ordem abaixo: data = Data Engineering, metrics = Metrics & Rules, products = Analytics Products, governance = Governance & Risk, planning = Planning & Delivery, people = People & Ownership, platform = Platform & Knowledge. Preserve a ordem angular dos setores por data, governance, metrics, people, platform, products, planning, com planning na última posição. A primeira cor é da configuração, a segunda do Canvas.
+1 Fontes, pipelines e processos #428DDE / #579BFF
+2 Indicadores e regras #E6AA42 / #EAB668
+3 Produtos #24B795 / #24D4A0
+4 Controles, incidentes e evidências #B98AF4 / #B15CFF
+5 Demandas, projetos, decisões, aprendizados e gestão #EE875E / #F38A63
+6 Pessoas #E280BA / #F08DBA
+7 Infraestrutura e demais referências #8793A4 / #8EA69C
+Use primeira regra por prefixo de caminho, grupo 7 por padrão. As demais configurações de aplicações, rotinas, agentes, ajustes e exceções de acesso ficam inativas até configuração explícita.
+
+Tela de fundo #07130f, barra #0a1913, painéis #0d2019 e #10271e, divisórias #25483a, texto #e8f1e8, secundário #91ab9e, verde #62e6a1 e dourado #e4b366. Cabeçalho com losango geométrico, marca, indicador READ-ONLY, AS-OF, FOUR ARMS ORBITS e selo DEMO SINTÉTICA. Barra lateral começa por “Universo de” e “conhecimento.” em verde na segunda linha. Organize abas em pares e a quinta em linha inteira. No mapa use fundo em gradiente verde escuro, guias finas, faixas discretas, núcleo contornado em âmbar e etiquetas monoespaçadas sem fundo opaco extenso. Guias de S, M, R, A em #00CC44, #C0D4C7, #B87520, #8A9B91. Nós S em verde, R #D29438, A #A5BAB0. Raio de mundo do produto 16, A 12, R 9, S 6,8, demais por criticidade. Canvas com devicePixelRatio limitado a 2, ResizeObserver, requestAnimationFrame sob demanda. Transição de câmera interpolada em 22% da diferença por quadro. Na entrada anime por 650 ms. Escala inicial = limitar o menor de (largura−70)/(2×raio máximo) e (altura−120)/(2×raio máximo) entre 0,075 e 1,15. Foco com escala mínima 1,05 e máxima 3,8. Conexões curvas com setas, opacidade reduzida fora da seleção. Destaque impacto em dourado e mostre a lista de descendentes distintos. Painel ENTITY INTELLIGENCE com cartões por relação, verbo, ID, confiança, data e ação Abrir evidência em modal fechável.
+
+Na linhagem: filtros por tipo e criticidade, expandir cadeia técnica, vizinhos e governança, ver tudo, impacto e voltar ao produto. Em arquitetura: cartões por nível com filtros de estado e ARMS, incluindo os componentes de IA e interface fora dos anéis. Não misture classificações.
+
+13. TRÊS CAPTURAS OBRIGATÓRIAS
+
+Use navegador real no ambiente autorizado, 1680 × 1000 px, escala 1. Aguarde dados, fontes e câmera estabilizarem. Capture a viewport em PNG segundo os nomes do manifesto. Nenhuma imagem desenhada à mão ou captura de outra versão substitui essas imagens. Se só puder usar dados interceptados, declare a limitação e valide HTTP separadamente. Se não puder capturar, registre a pendência.
+1) initial: recém-aberto com quatro anéis inteiros, núcleo central, PROD-001 marcado em M à esquerda, 10 vínculos incidentes, título e painel lateral do produto. Mostrar todas as conexões desmarcado.
+2) impact: buscar SRC-001, selecionar, habilitar todas as conexões e executar impacto. Manter aproximação na fonte, três relações diretas no painel, seis descendentes potenciais destacados e contagem no rodapé. Distinguir relações diretas do percurso transitivo.
+3) demo-5040: acionar simulação a partir da segunda tela. Enquadrar tudo. Distribuir 3.000 pontos verdes S em subanéis, 2.000 M em setores, 24 R e 16 A. Gerador determinístico sem arestas, documentos, dados operacionais ou evidências. Painel “5.040 nós artificiais”, impacto indisponível, ação de voltar ao catálogo visível. Confirmar retorno sem contaminar os dados.
+
+14. TESTES E ACEITE
+
+Na referência fictícia são 19 entidades, 38 relações confiáveis, 3 documentos de evidência, zero erros e um aviso sintético. Há 20 componentes na arquitetura completa, 15 com órbita. Dos contratos conceituais, 9 têm ambas as pontas orbitais. O resultado é 34 nós e 47 arestas classificadas, fora o núcleo visual. A simulação é independente. Não ajuste resultados por constantes. Derive tudo dos dados. Teste em cópias temporárias. A lista abaixo é de casos a implementar, não um relatório de execução.
+
+Python, 65 casos:
+1. snapshot_counts_schema_and_provenance
+2. all_types_have_valid_presentation_layer
+3. presentation_layers_never_change_edge_semantics
+4. layer_map_rejects_invalid_types_and_duplicate_layer_id
+5. canonical_direction_preserved
+6. untrusted_documented_not_in_conclusions
+7. bad_owner_fail_closed
+8. future_verified_date_fail_closed
+9. doctor_no_blocking_errors_for_fixture
+10. a1_lineage_from_source_to_dashboard
+11. a1_reverse_lineage
+12. a2_source_change_impact
+13. a2_rule_change_impact
+14. a3_owner_controls_effort_are_documented_as_estimate
+15. specialized_schema_for_controls
+16. invalid_endpoint_is_rejected
+17. invalid_direction_is_rejected
+18. out_of_root_evidence_is_rejected
+19. duplicate_relation_id_rejected
+20. unverified_relationship_not_traversed
+21. staleness_warning_not_data_deletion
+22. no_operational_status_fabricated
+23. command_line_doctor_exit_zero
+24. subprocess_stdout_utf8_even_when_parent_requests_cp1252
+25. subprocess_stderr_utf8_even_when_parent_requests_cp1252
+26. evidence_wrong_coverage_rejected_and_not_traversed
+27. evidence_id_location_mismatch_is_error
+28. evidence_without_approval_is_not_trusted
+29. evidence_expiration_excludes_lineage
+30. relationship_triple_duplicate_rejected
+31. cycle_in_lineage_is_detected
+32. product_owner_role_mismatch_is_rejected
+33. missing_owner_edge_is_rejected
+34. unknown_stakeholder_is_rejected
+35. stakeholder_list_and_serves_must_match
+36. pipeline_attribute_types_are_enforced
+37. incident_date_format_is_enforced
+38. attributes_reject_unexpected_fields
+39. no_corporate_mode_self_certification
+40. cli_examples_have_no_repeated_command_prefix
+41. clean_catalog_allows_query
+42. fail_closed_when_owner_is_missing
+43. fail_closed_when_verifier_is_invalid
+44. fail_closed_when_owner_edge_is_inconsistent
+45. fail_closed_when_cycle_exists
+46. fail_closed_on_expired_evidence
+47. noncritical_pending_relation_is_separate_and_excluded
+48. reverse_path_uses_left_arrows_and_correct_endpoints
+49. doctor_does_not_crash_on_nonobject_relationship
+50. doctor_does_not_crash_on_nonstring_endpoint
+51. doctor_does_not_crash_on_invalid_approval_identity_type
+52. doctor_does_not_crash_on_malformed_evidence_coverage
+53. invalid_id_retains_exit_code_two_on_valid_catalog
+54. stale_data_warns_but_does_not_fake_freshness
+55. version_consistency
+56. actual_cli_rejects_invalid_verifier_without_data_output
+57. actual_cli_rejects_nonobject_relationship_without_traceback
+58. future_verified_at_is_untrusted_and_excluded_from_impact
+59. future_approval_is_untrusted_even_when_status_is_approved
+60. future_evidence_issuance_is_untrusted
+61. verification_equal_to_asof_is_inclusive
+62. evidence_expiration_equal_to_asof_is_inclusive
+63. doctor_future_verification_is_fail_closed_no_stdout
+64. pending_future_relationship_is_explicitly_untrusted
+65. real_subprocess_rejects_future_edge_date
+
+Node, 14 casos:
+1. snapshot validado 19/38 e grafo documental independente
+2. allowlist bloqueia traversal, scripts e configuração
+3. snapshot obsoleto falha fechado sem alterar vault real
+4. HTTP só GET e sem leitura fora da allowlist
+5. arquitetura em 7 camadas não se confunde com o grafo semântico
+6. mapa arquitetural verifica evidências locais sem expor conteúdo ou inventar conectores
+7. rota arquitetura continua somente leitura e depende do snapshot governado
+8. layout semântico em 7 faixas é determinístico, com Product na faixa 7
+9. snapshot exige classificação consistente e mantém setas canônicas
+10. rotas layered exportam classificação, mantêm bloqueio de escrita
+11. ARMS adapter joins ONLY validated semantic edges to separate architectural contracts
+12. orbital renderer is deterministic, sectorized and strictly concentric
+13. 5,040 synthetic points have no business edges, four rings and remain bounded
+14. API /api/graph?mode=orbital is read-only, linked to validated snapshots
+
+15. CONTRATOS JSON SCHEMA
+Cada objeto abaixo corresponde ao nome de arquivo indicado no manifesto. Use-os como dados de especificação local. Preserve as expressões regulares e os nomes dos campos. Onde existir um marcador de diretório no padrão, resolva-o e escape-o para regex antes de serializar o JSON. Recrie os exemplos, referências e configurações de acordo com o mesmo dicionário de nomes. A lista de campos estruturais tem prioridade sobre exemplos narrativos. Ao montar a configuração de arquitetura, agrupe as linhas pela forma em layers, nodes e edges, com schema_version 1.0 e description. Ordene os IDs e preserve a ordem dos níveis. Um marcador dentro de texto deve ser expandido antes de gravar e testar.
+
+entity.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"entity contract","type":"object","additionalProperties":false,"required":["id","type","name","description","lifecycle_status","criticality","source_of_truth","last_verified","attributes"],"properties":{"id":{"type":"string","pattern":"^[A-Z]+-[0-9]{3,}$"},"type":{"enum":["Source","Pipeline","Metric","BusinessRule","Product","Control","Incident","Process","Person","Demand","Project","Decision","Learning"]},"name":{"type":"string","minLength":3},"description":{"type":"string","minLength":12},"lifecycle_status":{"enum":["draft","active","paused","retired","closed"]},"criticality":{"enum":["high","medium","low"]},"business_owner":{"type":"string","pattern":"^PER-[0-9]{3,}$"},"technical_owner":{"type":"string","pattern":"^PER-[0-9]{3,}$"},"source_of_truth":{"type":"string","minLength":3},"last_verified":{"type":"string","format":"date"},"attributes":{"type":"object"},"classification":{"enum":["synthetic","internal","confidential","restricted"]}},"allOf":[{"if":{"properties":{"type":{"const":"Source"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["dataset_ref","refresh_schedule","official_catalog_ref"],"properties":{"dataset_ref":{"type":"string","minLength":1},"refresh_schedule":{"type":"string","minLength":1},"official_catalog_ref":{"type":"string","minLength":1}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Pipeline"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["frequency","execution_source","transformation_summary"],"properties":{"frequency":{"type":"string","minLength":1},"execution_source":{"type":"string","minLength":1},"transformation_summary":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Metric"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["business_definition","formula","grain","validation_rule"],"properties":{"business_definition":{"type":"string","minLength":5},"formula":{"type":"string","minLength":1},"grain":{"type":"string","minLength":1},"validation_rule":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"BusinessRule"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["rule_text"],"properties":{"rule_text":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Product"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["product_type","stakeholders","sla","monthly_manual_hours_estimate","effort_estimate_basis"],"properties":{"product_type":{"enum":["dashboard","report","analysis","dataset","other"]},"stakeholders":{"type":"array","items":{"type":"string","pattern":"^PER-[0-9]{3,}$"},"uniqueItems":true,"minItems":1},"sla":{"type":"object","additionalProperties":false,"required":["definition","source_of_truth"],"properties":{"definition":{"type":"string","minLength":5},"source_of_truth":{"type":"string","minLength":5}}},"monthly_manual_hours_estimate":{"type":"number","minimum":0},"effort_estimate_basis":{"type":"string","minLength":5},"business_objective":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Control"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["control_type","evaluation_source","expectation"],"properties":{"control_type":{"type":"string","minLength":1},"evaluation_source":{"type":"string","minLength":1},"expectation":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Incident"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["occurred_at","documented_cause","source_record"],"properties":{"occurred_at":{"type":"string","format":"date"},"documented_cause":{"type":"string","minLength":5},"source_record":{"type":"string","minLength":1}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Process"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["steps"],"properties":{"steps":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Person"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["role","directory_ref"],"properties":{"role":{"type":"string","minLength":1},"directory_ref":{"type":"string","minLength":1}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Demand"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["request_status_source","desired_outcome"],"properties":{"request_status_source":{"type":"string","minLength":1},"desired_outcome":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Project"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["project_status_source","expected_outcome"],"properties":{"project_status_source":{"type":"string","minLength":1},"expected_outcome":{"type":"string","minLength":5}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Decision"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["decision_text","approval_status"],"properties":{"decision_text":{"type":"string","minLength":5},"approval_status":{"type":"string","minLength":1}}}},"required":["attributes"]}},{"if":{"properties":{"type":{"const":"Learning"}},"required":["type"]},"then":{"properties":{"attributes":{"type":"object","additionalProperties":false,"required":["lesson"],"properties":{"lesson":{"type":"string","minLength":5}}}},"required":["attributes"]}}]}
+
+evidence.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"evidence contract","type":"object","additionalProperties":false,"required":["id","classification","kind","origin","issued_at","expires_at","approval_status","approved_by","approved_at","approval_reference","covered_relationships"],"properties":{"id":{"type":"string","pattern":"^EVD-[0-9]{3,}$"},"classification":{"enum":["synthetic","internal","confidential","restricted"]},"kind":{"enum":["synthetic_fixture","catalog_lineage","query_version","approved_definition","incident_record","ownership_record","other"]},"origin":{"type":"string","minLength":5},"issued_at":{"type":"string","format":"date"},"expires_at":{"type":"string","format":"date"},"approval_status":{"enum":["pending","reviewed","approved","expired","rejected"]},"approved_by":{"type":"string","pattern":"^PER-[0-9]{3,}$"},"approved_at":{"type":"string","format":"date"},"approval_reference":{"type":"string","minLength":4},"covered_relationships":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"object","additionalProperties":false,"required":["id","from","type","to"],"properties":{"id":{"type":"string","pattern":"^REL-[0-9]{3,}$"},"from":{"type":"string","minLength":1},"type":{"type":"string","minLength":1},"to":{"type":"string","minLength":1}}}}}}
+
+graph-export.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"graph-export contract","type":"object","additionalProperties":false,"required":["schema_version","catalog_version","dataset_mode","as_of","layers","validation","default_product","nodes","edges","untrusted_edges","source_fingerprints","data_flow_types"],"properties":{"schema_version":{"const":"1.1"},"catalog_version":{"type":"string","minLength":1},"dataset_mode":{"type":"string","enum":["synthetic_demo","corporate"]},"as_of":{"type":"string","format":"date"},"validation":{"type":"object","additionalProperties":false,"required":["valid","errors","warnings"],"properties":{"valid":{"const":true},"errors":{"const":0},"warnings":{"type":"array","items":{"type":"string"}}}},"default_product":{"type":["string","null"]},"data_flow_types":{"type":"array","items":{"type":"string"},"uniqueItems":true},"nodes":{"type":"array","items":{"$ref":"#/$defs/node"},"uniqueItems":true},"edges":{"type":"array","items":{"$ref":"#/$defs/trustedEdge"},"uniqueItems":true},"untrusted_edges":{"type":"array","items":{"$ref":"#/$defs/rejectedEdge"},"uniqueItems":true},"source_fingerprints":{"type":"object","minProperties":1,"patternProperties":{"^[^/].*$":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"additionalProperties":false},"layers":{"type":"array","minItems":7,"maxItems":7,"items":{"$ref":"#/$defs/layer"}}},"$defs":{"node":{"type":"object","additionalProperties":false,"required":["id","type","name","description","criticality","document","business_owner","technical_owner","last_verified","source_of_truth","layer","layer_name","arms"],"properties":{"id":{"type":"string"},"type":{"type":"string"},"name":{"type":"string"},"description":{"type":"string"},"criticality":{"type":"string","enum":["high","medium","low"]},"document":{"type":"string"},"business_owner":{"type":["string","null"]},"technical_owner":{"type":["string","null"]},"last_verified":{"type":"string","format":"date"},"source_of_truth":{"type":"string"},"manual_hours_estimate":{"type":"number","minimum":0},"effort_basis":{"type":"string"},"sla_definition":{"type":"string"},"layer":{"type":"integer","minimum":1,"maximum":7},"layer_name":{"type":"string","minLength":3},"arms":{"enum":["A","R","M","S",null]}}},"edgeBase":{"type":"object","required":["id","source","target","type","trust_status","verified_at","evidence","evidence_document","criticality"],"properties":{"id":{"type":"string"},"source":{"type":"string"},"target":{"type":"string"},"type":{"type":"string"},"trust_status":{"type":"string"},"verified_at":{"type":"string","format":"date"},"evidence":{"type":"string"},"evidence_document":{"type":"string"},"criticality":{"type":"string","enum":["high","medium","low"]},"reasons":{"type":"array","items":{"type":"string"}}}},"trustedEdge":{"allOf":[{"$ref":"#/$defs/edgeBase"},{"properties":{"trust_status":{"const":"trusted"}},"not":{"required":["reasons"]}}],"unevaluatedProperties":false},"rejectedEdge":{"allOf":[{"$ref":"#/$defs/edgeBase"},{"properties":{"trust_status":{"const":"untrusted"}},"required":["reasons"]}],"unevaluatedProperties":false},"layer":{"type":"object","additionalProperties":false,"required":["id","name","arms","color"],"properties":{"id":{"type":"integer","minimum":1,"maximum":7},"name":{"type":"string"},"arms":{"enum":["A","R","M","S",null]},"color":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"}}}}}
+
+relationships.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"relationships contract","type":"object","required":["relationships"],"additionalProperties":false,"properties":{"relationships":{"type":"array","items":{"type":"object","required":["id","from","to","type","verification_status","evidence","evidence_location","verified_by","verified_at"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^REL-[0-9]{3,}$"},"from":{"type":"string","pattern":"^[A-Z]+-[0-9]{3,}$"},"to":{"type":"string","pattern":"^[A-Z]+-[0-9]{3,}$"},"type":{"enum":["FEEDS","PRODUCES","EXECUTES_AS","DEFINES","SERVES","REQUIRES","OWNS","AFFECTS","CHANGES","IMPLEMENTS","DOCUMENTS"]},"verification_status":{"enum":["verified","pending","rejected","expired"]},"evidence":{"type":"string","minLength":3},"evidence_location":{"type":"string","minLength":3},"verified_by":{"type":"string","pattern":"^PER-[0-9]{3,}$"},"verified_at":{"type":"string","format":"date"},"owner_role":{"enum":["business","technical"]}},"allOf":[{"if":{"properties":{"type":{"const":"OWNS"}},"required":["type"]},"then":{"required":["owner_role"]}}]}}}}
+
+semantic-layers.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"semantic-layers contract","type":"object","additionalProperties":false,"required":["version","purpose","layers","entity_types","notes"],"properties":{"version":{"const":"1.0"},"purpose":{"type":"string","minLength":10},"layers":{"type":"array","minItems":7,"maxItems":7,"items":{"type":"object","additionalProperties":false,"required":["id","name","arms","color"],"properties":{"id":{"type":"integer","minimum":1,"maximum":7},"name":{"type":"string","minLength":3},"arms":{"enum":["A","R","M","S",null]},"color":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"}}}},"entity_types":{"type":"object","additionalProperties":false,"required":["Source","Pipeline","Metric","BusinessRule","Product","Control","Incident","Process","Person","Demand","Project","Decision","Learning"],"properties":{"Source":{"const":1},"Pipeline":{"const":2},"Metric":{"const":3},"BusinessRule":{"const":3},"Control":{"const":4},"Process":{"const":5},"Incident":{"const":5},"Demand":{"const":6},"Project":{"const":6},"Decision":{"const":6},"Learning":{"const":6},"Person":{"const":6},"Product":{"const":7}}},"notes":{"type":"object","additionalProperties":{"type":"string"}}}}
+
+architecture.schema.json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"architecture contract","type":"object","additionalProperties":false,"required":["schema_version","description","layers","nodes","edges"],"properties":{"schema_version":{"const":"1.0"},"description":{"type":"string"},"layers":{"type":"array","minItems":7,"maxItems":7,"items":{"type":"object","additionalProperties":false,"required":["id","name","subtitle","arms","color"],"properties":{"id":{"type":"integer","minimum":1,"maximum":7},"name":{"type":"string"},"subtitle":{"type":"string"},"arms":{"anyOf":[{"enum":["A","R","M","S"]},{"type":"null"}]},"color":{"type":"string","pattern":"^#[0-9A-Fa-f]{6}$"}}}},"nodes":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","name","layer","status","description","evidence_ref"],"properties":{"id":{"type":"string","pattern":"^ARCH-[A-Z0-9-]+$"},"name":{"type":"string"},"layer":{"type":"integer","minimum":1,"maximum":7},"status":{"enum":["implemented","documentation","manual","planned","disabled"]},"description":{"type":"string"},"evidence_ref":{"anyOf":[{"type":"null"},{"type":"string","pattern":"^(app|vault):[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"}]}}}},"edges":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","from","to","type","status"],"properties":{"id":{"type":"string","pattern":"^ARC-[0-9]+$"},"from":{"type":"string"},"to":{"type":"string"},"type":{"type":"string"},"status":{"enum":["implemented","documentation","manual","planned","disabled"]}}}}}}
+
+FIM DA ESPECIFICAÇÃO
+Se falta o nome, faça somente a pergunta inicial. Se já o recebeu, construa, teste e entregue sem outra rodada de personalização. Informe os nomes finais, o caminho do ZIP, os testes reais e eventuais pendências.
